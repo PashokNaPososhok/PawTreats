@@ -1,0 +1,10 @@
+@extends('layouts.site')
+@section('title',($mode==='create'?'Добавить акцию':'Редактировать акцию').' — PawTreats')
+@section('content')
+<section class="container page-hero"><div class="eyebrow">Админка</div><h1>{{ $mode==='create'?'Добавить акцию':'Редактировать акцию' }}</h1></section>
+<section class="container admin-layout">
+@include('layouts.admin-sidebar')
+<form class="admin-card" method="POST" enctype="multipart/form-data" action="{{ $mode==='create'?route('admin.promotions.store'):route('admin.promotions.update',$promotion->id) }}">@csrf
+<div class="form-grid"><div><label>Название</label><input name="title" value="{{ old('title',$promotion->title) }}" required></div><div><label>Slug</label><input name="slug" value="{{ old('slug',$promotion->slug) }}"></div><div><label>Метка скидки</label><input name="discount_label" value="{{ old('discount_label',$promotion->discount_label) }}" placeholder="-15%"></div><div><label>Фото</label><input type="file" name="image"></div><div><label>Начало</label><input type="date" name="starts_at" value="{{ old('starts_at',$promotion->starts_at) }}"></div><div><label>Конец</label><input type="date" name="ends_at" value="{{ old('ends_at',$promotion->ends_at) }}"></div><div class="full"><label>Кратко</label><textarea name="excerpt">{{ old('excerpt',$promotion->excerpt) }}</textarea></div><div class="full"><label>Описание</label><textarea name="description">{{ old('description',$promotion->description) }}</textarea></div><div class="full"><label>SEO Title</label><input name="meta_title" value="{{ old('meta_title',$promotion->meta_title) }}"></div><div class="full"><label>SEO Description</label><textarea name="meta_description">{{ old('meta_description',$promotion->meta_description) }}</textarea></div><label class="check-row"><input type="checkbox" name="is_active" {{ old('is_active',$promotion->exists?$promotion->is_active:true)?'checked':'' }}> Активна</label></div><button class="btn mt-3">Сохранить</button><a class="btn btn-outline mt-3" href="{{ route('admin.promotions') }}">Назад</a></form>
+</section>
+@endsection
